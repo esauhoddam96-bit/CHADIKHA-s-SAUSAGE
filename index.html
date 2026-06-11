@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chadikha's Sausages | Fresh Quality Sausages & Freezes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffeaa7, #fdcb6e, #e17055);
+      min-height: 100vh;
+    }
+    .cover {
+      background: linear-gradient(135deg, #d63031, #e84393, #a29bfe, #fdcb6e);
+      padding: 4rem 1rem;
+      text-align: center;
+      color: white;
+      border-radius: 0 0 3rem 3rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .cover h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      font-weight: bold;
+    }
+    .tagline {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      opacity: 0.95;
+      font-weight: bold;
+    }
+    .delivery-badge {
+      background: rgba(255,255,255,0.2);
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      display: inline-block;
+      margin: 0.5rem;
+      font-weight: bold;
+    }
+    .btn {
+      background: #fff;
+      color: #d63031;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin: 0.7rem;
+      transition: all 0.3s;
+      border: 2px solid white;
+    }
+    .btn:hover {
+      background: #fdcb6e;
+      transform: scale(1.08);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .card {
+      background: white;
+      border-radius: 2rem;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      border-top: 5px solid;
+    }
+    .card.red {
+      border-top-color: #d63031;
+    }
+    .card.purple {
+      border-top-color: #a29bfe;
+    }
+    .card.orange {
+      border-top-color: #e84393;
+    }
+    .card h2 {
+      color: #d63031;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      border-bottom: 3px solid #fdcb6e;
+      padding-bottom: 0.8rem;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0;
+    }
+    .product-item {
+      background: linear-gradient(135deg, #fff5e1, #ffe0b2);
+      padding: 2rem;
+      border-radius: 1.5rem;
+      border-left: 6px solid #e17055;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .product-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+    .product-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .product-item h3 {
+      color: #d63031;
+      margin-bottom: 0.8rem;
+      font-size: 1.3rem;
+    }
+    .product-item p {
+      color: #555;
+      font-size: 1rem;
+      margin: 0.5rem 0;
+      line-height: 1.6;
+    }
+    .price-tag {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #e17055;
+      margin: 1rem 0;
+      padding: 0.8rem;
+      background: #fff9e6;
+      border-radius: 0.8rem;
+      text-align: center;
+    }
+    .calculator-section {
+      background: linear-gradient(135deg, #fff5e1, #ffe0b2);
+      padding: 2rem;
+      border-radius: 1.5rem;
+      margin: 2rem 0;
+    }
+    .calc-group {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      margin-bottom: 1.5rem;
+      border-left: 5px solid #d63031;
+    }
+    .calc-group h3 {
+      color: #d63031;
+      margin-bottom: 1rem;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 0.8rem;
+      font-size: 1rem;
+      border: 2px solid #fdcb6e;
+      border-radius: 0.8rem;
+      margin: 0.5rem 0;
+    }
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #d63031;
+      box-shadow: 0 0 10px rgba(214, 48, 49, 0.2);
+    }
+    .total-box {
+      background: linear-gradient(135deg, #d63031, #e84393);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin: 1rem 0;
+    }
+    .calc-btn {
+      background: linear-gradient(135deg, #d63031, #e84393);
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      width: 100%;
+      cursor: pointer;
+      margin: 0.5rem 0;
+      transition: all 0.3s;
+    }
+    .calc-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(214, 48, 49, 0.3);
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      padding: 1rem 1.5rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: bold;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: all 0.3s;
+    }
+    .whatsapp-btn:hover {
+      background: #1eca4b;
+      transform: scale(1.03);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .contact-card {
+      background: linear-gradient(135deg, #d63031, #e84393);
+      padding: 1.8rem;
+      border-radius: 1.2rem;
+      text-align: center;
+      color: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .contact-card strong {
+      display: block;
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+    }
+    .contact-card a {
+      color: #fff9e6;
+      font-weight: bold;
+      text-decoration: none;
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .feature {
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #fff5e1, #ffe0b2);
+      border-radius: 1rem;
+      text-align: center;
+      border: 2px solid #fdcb6e;
+    }
+    .feature strong {
+      color: #d63031;
+      font-size: 1.1rem;
+    }
+    .delivery-info {
+      background: linear-gradient(135deg, #a29bfe, #74b9ff);
+      padding: 2rem;
+      border-radius: 1.5rem;
+      color: white;
+      text-align: center;
+      margin: 2rem 0;
+    }
+    .delivery-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    footer {
+      background: linear-gradient(135deg, #2c3e50, #34495e);
+      color: #ecf0f1;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-radius: 2rem 2rem 0 0;
+    }
+    @media (max-width: 600px) {
+      .cover h1 { font-size: 2rem; }
+      .tagline { font-size: 1rem; }
+      .products-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>🌭 CHADIKHA'S SAUSAGES</h1>
+  <div class="tagline">Fresh Quality Sausages & Freezes</div>
+  <div class="delivery-badge">🚚 FREE DELIVERY</div>
+  <div class="delivery-badge">📍 Kamuzu Barracks, Lilongwe</div>
+  <br>
+  <a href="#products" class="btn">📋 View Products</a>
+  <a href="#calculator" class="btn">💰 Calculate Price</a>
+  <a href="#contact" class="btn">📞 Order Now</a>
+</div>
+
+<div class="container">
+  
+  <div class="card red" id="products">
+    <h2>🌭 Our Sausages & Freezes</h2>
+    <div class="products-grid">
+      
+      <div class="product-item">
+        <div class="product-icon">🍗</div>
+        <h3>Chicken Sausages</h3>
+        <p>✓ Fresh & Juicy</p>
+        <p>✓ Healthy Choice</p>
+        <p>✓ Perfect for Grilling</p>
+        <p>✓ Best Quality</p>
+        <div class="price-tag">K3,000 per pack</div>
+        <button class="whatsapp-btn" onclick="orderProduct('Chicken Sausages - K3,000')">📱 Order via WhatsApp</button>
+      </div>
+
+      <div class="product-item">
+        <div class="product-icon">🍖</div>
+        <h3>Beef Sausages</h3>
+        <p>✓ Premium Quality</p>
+        <p>✓ Rich Flavor</p>
+        <p>✓ Delicious & Tender</p>
+        <p>✓ Fresh Daily</p>
+        <div class="price-tag">K3,500 per pack</div>
+        <button class="whatsapp-btn" onclick="orderProduct('Beef Sausages - K3,500')">📱 Order via WhatsApp</button>
+      </div>
+
+      <div class="product-item">
+        <div class="product-icon">🥓</div>
+        <h3>Mixed Sausages</h3>
+        <p>✓ Best of Both</p>
+        <p>✓ Variety Pack</p>
+        <p>✓ Great for Groups</p>
+        <p>✓ Assorted Flavors</p>
+        <div class="price-tag">K6,000 per pack</div>
+        <button class="whatsapp-btn" onclick="orderProduct('Mixed Sausages - K6,000')">📱 Order via WhatsApp</button>
+      </div>
+
+      <div class="product-item">
+        <div class="product-icon">❄️</div>
+        <h3>Frozen Meat</h3>
+        <p>✓ Premium Cuts</p>
+        <p>✓ Properly Frozen</p>
+        <p>✓ Long Shelf Life</p>
+        <p>✓ Quality Assured</p>
+        <div class="price-tag">K4,000 - K8,000</div>
+        <button class="whatsapp-btn" onclick="orderProduct('Frozen Meat')">📱 Order via WhatsApp</button>
+      </div>
+
+      <div class="product-item">
+        <div class="product-icon">🧊</div>
+        <h3>Freezes</h3>
+        <p>✓ Various Options</p>
+        <p>✓ Affordable Prices</p>
+        <p>✓ Good for Cooking</p>
+        <p>✓ Fresh Quality</p>
+        <div class="price-tag">K2,000 - K5,000</div>
+        <button class="whatsapp-btn" onclick="orderProduct('Freezes')">📱 Order via WhatsApp</button>
+      </div>
+
+      <div class="product-item">
+        <div class="product-icon">🎁</div>
+        <h3>Combo Packs</h3>
+        <p>✓ Special Deals</p>
+        <p>✓ Save More</p>
+        <p>✓ Family Packs</p>
+        <p>✓ Best Value</p>
+        <div class="price-tag">K10,000 - K20,000</div>
+        <button class="whatsapp-btn" onclick="orderProduct('Combo Pack')">📱 Order via WhatsApp</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card purple" id="calculator">
+    <h2>💰 Price Calculator</h2>
+    <div class="calculator-section">
+      
+      <div class="calc-group">
+        <h3>🍗 Chicken Sausages (K3,000 each)</h3>
+        <label>Number of packs:</label>
+        <input type="number" id="chickenQty" min="0" value="1" placeholder="Enter quantity">
+        <div class="total-box" id="chickenTotal">Total: K3,000</div>
+        <button class="calc-btn" onclick="calculateChicken()">🧮 Calculate</button>
+      </div>
+
+      <div class="calc-group">
+        <h3>🍖 Beef Sausages (K3,500 each)</h3>
+        <label>Number of packs:</label>
+        <input type="number" id="beefQty" min="0" value="1" placeholder="Enter quantity">
+        <div class="total-box" id="beefTotal">Total: K3,500</div>
+        <button class="calc-btn" onclick="calculateBeef()">🧮 Calculate</button>
+      </div>
+
+      <div class="calc-group">
+        <h3>🎯 Combined Order</h3>
+        <label>Chicken packs:</label>
+        <input type="number" id="comboChicken" min="0" value="0" placeholder="Chicken quantity">
+        <label>Beef packs:</label>
+        <input type="number" id="comboBeef" min="0" value="0" placeholder="Beef quantity">
+        <div class="total-box" id="comboTotal">Total: K0</div>
+        <button class="calc-btn" onclick="calculateCombo()">🧮 Calculate Combo</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card orange">
+    <h2>✅ Why Choose Chadikha's Sausages?</h2>
+    <div class="features">
+      <div class="feature">
+        <strong>🏆 Quality Guaranteed</strong>
+        <p>Fresh & properly stored</p>
+      </div>
+      <div class="feature">
+        <strong>💰 Fair Prices</strong>
+        <p>Best value for money</p>
+      </div>
+      <div class="feature">
+        <strong>🚚 Free Delivery</strong>
+        <p>Kamuzu Barracks area</p>
+      </div>
+      <div class="feature">
+        <strong>⚡ Fast Service</strong>
+        <p>Quick delivery</p>
+      </div>
+      <div class="feature">
+        <strong>💳 Easy Payment</strong>
+        <p>Cash, Airtel Money, Mpamba</p>
+      </div>
+      <div class="feature">
+        <strong>📱 WhatsApp Ordering</strong>
+        <p>Order anytime, anywhere</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="delivery-info">
+    <h3>🚚 Delivery Area:</h3>
+    <p>📍 <strong>Kamuzu Barracks, Lilongwe</strong></p>
+    <p>✅ Free Delivery Available</p>
+  </div>
+
+  <div class="card red" id="contact">
+    <h2>📞 Contact Chadikha's Sausages</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <strong>📱 WhatsApp</strong>
+        <a href="https://wa.me/265997361007">0997361007</a>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Click to chat instantly</p>
+      </div>
+      <div class="contact-card">
+        <strong>📞 Call/SMS</strong>
+        <a href="tel:+265997361007">0997361007</a>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Call or text us</p>
+      </div>
+      <div class="contact-card">
+        <strong>📍 Delivery Area</strong>
+        <p style="margin-top: 0.5rem;">Kamuzu Barracks</p>
+        <p style="font-size: 0.9rem;">Lilongwe</p>
+      </div>
+      <div class="contact-card">
+        <strong>🚚 Free Delivery</strong>
+        <p style="margin-top: 0.5rem;">Fast & Reliable</p>
+        <p style="font-size: 0.9rem;">Quality Guaranteed</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <h3>🌭 Chadikha's Sausages</h3>
+  <p>Your trusted source for fresh quality sausages & freezes</p>
+  <p>📍 Serving Kamuzu Barracks, Lilongwe</p>
+  <p style="margin-top: 1rem; font-size: 0.9rem;">© 2026 Chadikha's Sausages - All Rights Reserved</p>
+</footer>
+
+<script>
+  function calculateChicken() {
+    const qty = parseInt(document.getElementById('chickenQty').value) || 0;
+    const total = qty * 3000;
+    document.getElementById('chickenTotal').textContent = `Total: K${total.toLocaleString()}`;
+  }
+
+  function calculateBeef() {
+    const qty = parseInt(document.getElementById('beefQty').value) || 0;
+    const total = qty * 3500;
+    document.getElementById('beefTotal').textContent = `Total: K${total.toLocaleString()}`;
+  }
+
+  function calculateCombo() {
+    const chicken = parseInt(document.getElementById('comboChicken').value) || 0;
+    const beef = parseInt(document.getElementById('comboBeef').value) || 0;
+    const total = (chicken * 3000) + (beef * 3500);
+    document.getElementById('comboTotal').textContent = `Total: K${total.toLocaleString()}`;
+  }
+
+  function orderProduct(product) {
+    const msg = `Hello Chadikha's Sausages! I want to order ${product}. Please confirm availability and delivery time. Thanks!`;
+    window.open(`https://wa.me/265997361007?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // Initial calculations
+  calculateChicken();
+  calculateBeef();
+</script>
+</body>
+</html>
